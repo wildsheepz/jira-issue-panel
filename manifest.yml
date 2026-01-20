@@ -1,0 +1,26 @@
+modules:
+  jira:issuePanel:
+    - key: permissions-review-panel
+      resource: main
+      resolver:
+        function: resolver
+      render: native
+      title: permissions
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  function:
+    - key: resolver
+      handler: index.handler
+resources:
+  - key: main
+    path: src/frontend/index.jsx
+app:
+  runtime:
+    name: nodejs24.x
+    memoryMB: 256
+    architecture: arm64
+  id: ari:cloud:ecosystem::app/efa2d23a-bcdd-45f5-9b8b-70f4a6e37e72
+permissions:
+  scopes:
+    - write:jira-work
+    - read:jira-work
+    - read:issue:jira
