@@ -7,6 +7,9 @@ modules:
       render: native
       title: permissions
       icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+      displayConditions:
+        issueType:
+          - User and access rights
   function:
     - key: resolver
       handler: index.handler

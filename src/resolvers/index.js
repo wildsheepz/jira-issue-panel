@@ -20,13 +20,13 @@ const updateByPath = (obj, path, value) => {
 
 const resolver = new Resolver();
 
-resolver.define("getContextEmail", async ({ payload, context }) => {
+resolver.define("getGithubData", async ({ payload, context }) => {
   // to prevent race condition in case the property was updated while the page is loaded, 
   // we pull the latest json data and update the json path and return it to the caller to update the state
   try {
     const issueKey = context.extension.issue.key;
 
-    const prop_key = "user_perms_audit_data";
+    const prop_key = "user_perms_github_data";
     const response2 = await api
       .asApp()
       .requestJira(route`/rest/api/3/issue/${issueKey}/properties/${prop_key}`);
@@ -39,11 +39,11 @@ resolver.define("getContextEmail", async ({ payload, context }) => {
   }
 });
 
-resolver.define("updateProperty", async ({ payload, context }) => {
+resolver.define("updateGithubData", async ({ payload, context }) => {
   try {
     const issueKey = context.extension.issue.key;
 
-    const prop_key = "user_perms_audit_data";
+    const prop_key = "user_perms_github_data";
     const newRetainStatus = payload.newRetainStatus;
     const jsonPath = payload.jsonPath;
     const response2 = await api

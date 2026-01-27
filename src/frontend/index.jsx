@@ -19,7 +19,7 @@ const App = () => {
         // 1. Wait for context to be available
         const context = await view.getContext();
 
-        const permissions_data = await invoke("getContextEmail", {}, context);
+        const permissions_data = await invoke("getGithubData", {}, context);
         setData(permissions_data);
       } catch (error) {
         console.error("Error fetching data:", error.message);
@@ -31,12 +31,12 @@ const App = () => {
   }, []);
 
   // async function to invoke fetch post function
-  const updateProperty = async (jsonPath, newRetainStatus) => {
+  const updateGithubData = async (jsonPath, newRetainStatus) => {
     try {
       // 1. Wait for context to be available
       const context = await view.getContext();
       const refreshedData = await invoke(
-        "updateProperty",
+        "updateGithubData",
         { newRetainStatus: newRetainStatus, jsonPath: jsonPath },
         context,
       );
@@ -146,7 +146,7 @@ const App = () => {
       }
 
       // The UI update is now handled by the data returned from the backend in updateProperty.
-      updateProperty(jsonPath, newRetainStatus);
+      updateGithubData(jsonPath, newRetainStatus);
     };
     const rows = allPermissions.map((p) => {
       const isCurrentlyUpdating = p.id === updatingPermissionId;
@@ -203,8 +203,8 @@ const App = () => {
           <DynamicTable
             head={head}
             rows={rows}
-            rowsPerPage={10} // Makes the table scalable for up to 50 items or more.
-            isRankable={false} // Disables drag-and-drop reordering.or null rows prop will display the emptyView
+            rowsPerPage={50} // Makes the table scalable for up to 50 items or more.
+            isRankable={true} // Disables drag-and-drop reordering.or null rows prop will display the emptyView
             emptyView={emptyView}
           />
           {/* FOR DEBUGGING: Display the raw data below the table */}
